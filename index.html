@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FullStack Java Developer | Portfolio</title>
+    
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="font-inter bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    
+    <!-- Sticky Navigation Bar -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="#home" class="text-2xl font-bold text-blue-600 dark:text-blue-400">Portfolio</a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Home</a>
+                    <a href="#about" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">About</a>
+                    <a href="#projects" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Projects</a>
+                    <a href="#skills" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Skills</a>
+                    <a href="#experience" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Experience</a>
+                    <a href="#contact" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Contact</a>
+                </div>
+                
+                <!-- Dark Mode Toggle & Mobile Menu Button -->
+                <div class="flex items-center space-x-4">
+                    <button id="theme-toggle" class="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                        <i class="fas fa-moon dark:hidden text-gray-700"></i>
+                        <i class="fas fa-sun hidden dark:inline text-yellow-400"></i>
+                    </button>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700">
+                        <i class="fas fa-bars text-gray-700 dark:text-gray-300"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="hidden md:hidden pb-4">
+                <div class="flex flex-col space-y-2">
+                    <a href="#home" class="mobile-nav-link px-4 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">Home</a>
+                    <a href="#about" class="mobile-nav-link px-4 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">About</a>
+                    <a href="#projects" class="mobile-nav-link px-4 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">Projects</a>
+                    <a href="#skills" class="mobile-nav-link px-4 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">Skills</a>
+                    <a href="#experience" class="mobile-nav-link px-4 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">Experience</a>
+                    <a href="#contact" class="mobile-nav-link px-4 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section (Landing Page) -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-16 bg-gradient-to-br from-blue-50 via-indigo-50 via-purple-50 to-pink-50 dark:from-gray-900 dark:via-indigo-900 dark:via-purple-900 dark:to-gray-900 relative overflow-hidden">
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob"></div>
+            <div class="absolute top-40 right-10 w-72 h-72 bg-yellow-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-2000"></div>
+            <div class="absolute -bottom-8 left-1/2 w-72 h-72 bg-pink-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-4000"></div>
+        </div>
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+            <div class="text-center fade-in">
+                <div class="mb-6">
+                    <img src="assets/profile.jpg" alt="Profile" class="w-32 h-32 mx-auto rounded-full border-4 border-blue-500 shadow-lg object-cover">
+                </div>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold mb-4 text-gray-900 dark:text-white">
+                    Hi, I'm <span class="text-blue-600 dark:text-blue-400">John Doe</span>
+                </h1>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-semibold mb-6 text-gray-700 dark:text-gray-300">
+                    FullStack Java Software Developer
+                </h2>
+                <p class="text-lg sm:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-8">
+                    Building scalable web applications with Java, Spring Boot, and modern frontend technologies.
+                    Passionate about clean code, best practices, and delivering exceptional user experiences.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#contact" class="px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all transform hover:scale-105 shadow-lg">
+                        Get In Touch
+                    </a>
+                    <a href="assets/resume.pdf" download class="px-8 py-3 bg-transparent border-2 border-blue-600 text-blue-600 dark:text-blue-400 rounded-lg hover:bg-blue-50 dark:hover:bg-gray-800 transition-all transform hover:scale-105">
+                        Download Resume
+                    </a>
+                </div>
+                <div class="mt-12 flex justify-center space-x-6">
+                    <a href="https://github.com" target="_blank" class="text-2xl text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" class="text-2xl text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="https://twitter.com" target="_blank" class="text-2xl text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="py-20 bg-white dark:bg-gray-800">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 slide-in-left">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4 text-gray-900 dark:text-white">About Me</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+            <div class="max-w-4xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div class="slide-in-left">
+                        <img src="assets/about.jpg" alt="About Me" class="rounded-lg shadow-xl w-full h-auto object-cover">
+                    </div>
+                    <div class="slide-in-right">
+                        <p class="text-lg text-gray-700 dark:text-gray-300 mb-4">
+                            I'm a passionate Tech Lead  with over 2 years of experience in building 
+                            enterprise-level applications. I specialize in Java, Spring Framework, Spring Boot, 
+                            and modern frontend technologies.
+                        </p>
+                        <p class="text-lg text-gray-700 dark:text-gray-300 mb-4">
+                            My expertise includes designing and developing RESTful APIs, microservices architecture, 
+                            database design, and creating responsive user interfaces. I'm committed to writing clean, 
+                            maintainable code and following industry best practices.
+                        </p>
+                        <p class="text-lg text-gray-700 dark:text-gray-300 mb-6">
+                            When I'm not coding, I enjoy contributing to open-source projects, learning new technologies, 
+                            and sharing knowledge with the developer community.
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <span class="px-4 py-2 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-sm font-medium">
+                                Problem Solver
+                            </span>
+                            <span class="px-4 py-2 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded-full text-sm font-medium">
+                                Team Player
+                            </span>
+                            <span class="px-4 py-2 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 rounded-full text-sm font-medium">
+                                Continuous Learner
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-gray-50 dark:bg-gray-900">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4 text-gray-900 dark:text-white">My Projects</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto"></div>
+                <p class="text-gray-600 dark:text-gray-400 mt-4">Some of my recent work and projects</p>
+            </div>
+            <div class="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1: E-Commerce Platform -->
+                <div class="project-card bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-all transform hover:-translate-y-2 border border-gray-200 dark:border-gray-700">
+                    <div class="h-48 bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-black opacity-10"></div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <span class="inline-block px-3 py-1 bg-white/90 dark:bg-gray-800/90 rounded-full text-xs font-semibold text-blue-600 dark:text-blue-400">JFS Based</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-gray-900 dark:text-white">E-Commerce Platform</h3>
+                        <ul class="text-gray-600 dark:text-gray-400 mb-4 text-sm leading-relaxed space-y-2 list-disc list-inside">
+                            <li>Developed full-stack e-commerce platform handling <strong>10,000+</strong> daily transactions</li>
+                            <li>Implemented secure payment gateway processing <strong>$500K+</strong> monthly revenue</li>
+                            <li>Built RESTful APIs with <strong>15+</strong> endpoints supporting product catalog, cart, and orders</li>
+                            <li>Designed responsive React.js frontend with <strong>95%</strong> mobile compatibility</li>
+                            <li>Optimized database queries reducing page load time by <strong>40%</strong></li>
+                            <li>Created admin dashboard managing <strong>5,000+</strong> products and inventory</li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs rounded font-medium">Java</span>
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs rounded font-medium">Spring Boot</span>
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs rounded font-medium">MySQL</span>
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs rounded font-medium">React.js</span>
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs rounded font-medium">Razorpay/UPI</span>
+                        </div>
+                        <div class="flex space-x-4 pt-2 border-t border-gray-200 dark:border-gray-700">
+                            <a href="https://github.com/yourusername/ecommerce-platform" target="_blank" class="flex items-center text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors font-medium">
+                                <i class="fab fa-github mr-2"></i> GitHub
+                            </a>
+                            <a href="https://ecommerce-demo.vercel.app" target="_blank" class="flex items-center text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 transition-colors font-medium">
+                                <i class="fas fa-external-link-alt mr-2"></i> Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Job Connect -->
+                <div class="project-card bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-all transform hover:-translate-y-2 border border-gray-200 dark:border-gray-700">
+                    <div class="h-48 bg-gradient-to-br from-green-500 via-teal-500 to-cyan-500 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-black opacity-10"></div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <span class="inline-block px-3 py-1 bg-white/90 dark:bg-gray-800/90 rounded-full text-xs font-semibold text-green-600 dark:text-green-400">JFS Based</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-gray-900 dark:text-white">Job Connect</h3>
+                        <ul class="text-gray-600 dark:text-gray-400 mb-4 text-sm leading-relaxed space-y-2 list-disc list-inside">
+                            <li>Built job portal connecting <strong>5,000+</strong> job seekers with <strong>500+</strong> employers</li>
+                            <li>Developed advanced search engine processing <strong>1,000+</strong> job listings daily</li>
+                            <li>Implemented resume management system storing <strong>3,000+</strong> user profiles</li>
+                            <li>Created payment integration generating <strong>$25K+</strong> in premium subscriptions</li>
+                            <li>Designed application tracking system managing <strong>10,000+</strong> applications</li>
+                            <li>Optimized database performance achieving <strong>99.9%</strong> uptime</li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs rounded font-medium">Java</span>
+                            <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs rounded font-medium">Spring Boot</span>
+                            <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs rounded font-medium">MySQL</span>
+                            <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs rounded font-medium">React.js</span>
+                            <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs rounded font-medium">Razorpay/UPI</span>
+                        </div>
+                        <div class="flex space-x-4 pt-2 border-t border-gray-200 dark:border-gray-700">
+                            <a href="https://github.com/yourusername/job-connect" target="_blank" class="flex items-center text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors font-medium">
+                                <i class="fab fa-github mr-2"></i> GitHub
+                            </a>
+                            <a href="https://jobconnect-demo.vercel.app" target="_blank" class="flex items-center text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 transition-colors font-medium">
+                                <i class="fas fa-external-link-alt mr-2"></i> Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Library Management System -->
+                <div class="project-card bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-all transform hover:-translate-y-2 border border-gray-200 dark:border-gray-700">
+                    <div class="h-48 bg-gradient-to-br from-purple-500 via-indigo-500 to-blue-500 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-black opacity-10"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-gray-900 dark:text-white">Library Management System</h3>
+                        <ul class="text-gray-600 dark:text-gray-400 mb-4 text-sm leading-relaxed space-y-2 list-disc list-inside">
+                            <li>Developed library system managing <strong>50,000+</strong> books across <strong>20+</strong> categories</li>
+                            <li>Built member management module supporting <strong>2,000+</strong> active members</li>
+                            <li>Implemented automated fine calculation processing <strong>500+</strong> transactions monthly</li>
+                            <li>Created real-time search functionality with <strong><1s</strong> response time</li>
+                            <li>Designed reporting dashboard generating <strong>15+</strong> analytical reports</li>
+                            <li>Optimized issue/return workflow reducing processing time by <strong>60%</strong></li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 text-xs rounded font-medium">Java</span>
+                            <span class="px-2 py-1 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 text-xs rounded font-medium">Spring Boot</span>
+                            <span class="px-2 py-1 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 text-xs rounded font-medium">MySQL</span>
+                            <span class="px-2 py-1 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 text-xs rounded font-medium">React.js</span>
+                            <span class="px-2 py-1 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 text-xs rounded font-medium">JWT</span>
+                        </div>
+                        <div class="flex space-x-4 pt-2 border-t border-gray-200 dark:border-gray-700">
+                            <a href="https://github.com/yourusername/library-management" target="_blank" class="flex items-center text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors font-medium">
+                                <i class="fab fa-github mr-2"></i> GitHub
+                            </a>
+                            <a href="https://library-demo.vercel.app" target="_blank" class="flex items-center text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 transition-colors font-medium">
+                                <i class="fas fa-external-link-alt mr-2"></i> Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4: Hospital Management System -->
+                <div class="project-card bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-all transform hover:-translate-y-2 border border-gray-200 dark:border-gray-700">
+                    <div class="h-48 bg-gradient-to-br from-red-500 via-pink-500 to-rose-500 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-black opacity-10"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-gray-900 dark:text-white">Hospital Management System</h3>
+                        <ul class="text-gray-600 dark:text-gray-400 mb-4 text-sm leading-relaxed space-y-2 list-disc list-inside">
+                            <li>Built hospital management system serving <strong>10,000+</strong> patients annually</li>
+                            <li>Developed appointment scheduling system managing <strong>200+</strong> daily appointments</li>
+                            <li>Implemented secure medical records system storing <strong>50,000+</strong> patient records</li>
+                            <li>Created billing module processing <strong>$2M+</strong> in transactions yearly</li>
+                            <li>Designed multi-department dashboard supporting <strong>15+</strong> hospital departments</li>
+                            <li>Optimized patient registration reducing wait time by <strong>50%</strong></li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 text-xs rounded font-medium">Java</span>
+                            <span class="px-2 py-1 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 text-xs rounded font-medium">Spring Boot</span>
+                            <span class="px-2 py-1 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 text-xs rounded font-medium">MySQL</span>
+                            <span class="px-2 py-1 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 text-xs rounded font-medium">React.js</span>
+                            <span class="px-2 py-1 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 text-xs rounded font-medium">Spring Security</span>
+                        </div>
+                        <div class="flex space-x-4 pt-2 border-t border-gray-200 dark:border-gray-700">
+                            <a href="https://github.com/yourusername/hospital-management" target="_blank" class="flex items-center text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors font-medium">
+                                <i class="fab fa-github mr-2"></i> GitHub
+                            </a>
+                            <a href="https://hospital-demo.vercel.app" target="_blank" class="flex items-center text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 transition-colors font-medium">
+                                <i class="fas fa-external-link-alt mr-2"></i> Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5: Online Banking System -->
+                <div class="project-card bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-all transform hover:-translate-y-2 border border-gray-200 dark:border-gray-700">
+                    <div class="h-48 bg-gradient-to-br from-yellow-500 via-orange-500 to-red-500 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-black opacity-10"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-gray-900 dark:text-white">Online Banking System</h3>
+                        <ul class="text-gray-600 dark:text-gray-400 mb-4 text-sm leading-relaxed space-y-2 list-disc list-inside">
+                            <li>Developed secure banking platform handling <strong>100,000+</strong> user accounts</li>
+                            <li>Implemented multi-factor authentication achieving <strong>99.99%</strong> security compliance</li>
+                            <li>Built fund transfer system processing <strong>$10M+</strong> in transactions monthly</li>
+                            <li>Created encrypted transaction system with <strong>256-bit</strong> SSL encryption</li>
+                            <li>Designed real-time balance updates with <strong><500ms</strong> latency</li>
+                            <li>Optimized bill payment feature supporting <strong>50+</strong> payment gateways</li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 text-xs rounded font-medium">Java</span>
+                            <span class="px-2 py-1 bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 text-xs rounded font-medium">Spring Boot</span>
+                            <span class="px-2 py-1 bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 text-xs rounded font-medium">MySQL</span>
+                            <span class="px-2 py-1 bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 text-xs rounded font-medium">React.js</span>
+                            <span class="px-2 py-1 bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 text-xs rounded font-medium">Spring Security</span>
+                        </div>
+                        <div class="flex space-x-4 pt-2 border-t border-gray-200 dark:border-gray-700">
+                            <a href="https://github.com/yourusername/online-banking" target="_blank" class="flex items-center text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors font-medium">
+                                <i class="fab fa-github mr-2"></i> GitHub
+                            </a>
+                            <a href="https://banking-demo.vercel.app" target="_blank" class="flex items-center text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 transition-colors font-medium">
+                                <i class="fas fa-external-link-alt mr-2"></i> Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6: Inventory Management System -->
+                <div class="project-card bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-all transform hover:-translate-y-2 border border-gray-200 dark:border-gray-700">
+                    <div class="h-48 bg-gradient-to-br from-indigo-500 via-blue-500 to-cyan-500 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-black opacity-10"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-gray-900 dark:text-white">Inventory Management System</h3>
+                        <ul class="text-gray-600 dark:text-gray-400 mb-4 text-sm leading-relaxed space-y-2 list-disc list-inside">
+                            <li>Built inventory system tracking <strong>25,000+</strong> products across <strong>100+</strong> categories</li>
+                            <li>Developed real-time stock monitoring reducing stockouts by <strong>35%</strong></li>
+                            <li>Implemented automated reorder alerts managing <strong>500+</strong> supplier relationships</li>
+                            <li>Created sales analytics dashboard generating <strong>20+</strong> performance metrics</li>
+                            <li>Designed reporting system producing <strong>30+</strong> automated reports daily</li>
+                            <li>Optimized inventory turnover improving efficiency by <strong>45%</strong></li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200 text-xs rounded font-medium">Java</span>
+                            <span class="px-2 py-1 bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200 text-xs rounded font-medium">Spring Boot</span>
+                            <span class="px-2 py-1 bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200 text-xs rounded font-medium">MySQL</span>
+                            <span class="px-2 py-1 bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200 text-xs rounded font-medium">React.js</span>
+                            <span class="px-2 py-1 bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200 text-xs rounded font-medium">REST API</span>
+                        </div>
+                        <div class="flex space-x-4 pt-2 border-t border-gray-200 dark:border-gray-700">
+                            <a href="https://github.com/yourusername/inventory-management" target="_blank" class="flex items-center text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors font-medium">
+                                <i class="fab fa-github mr-2"></i> GitHub
+                            </a>
+                            <a href="https://inventory-demo.vercel.app" target="_blank" class="flex items-center text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 transition-colors font-medium">
+                                <i class="fas fa-external-link-alt mr-2"></i> Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-white dark:bg-gray-800">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4 text-gray-900 dark:text-white">Skills & Technologies</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+            <div class="max-w-6xl mx-auto">
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Backend Skills -->
+                    <div class="skill-card bg-gray-50 dark:bg-gray-900 p-6 rounded-lg shadow-md hover:shadow-xl transition-all">
+                        <div class="text-center">
+                            <i class="fas fa-server text-4xl text-blue-600 dark:text-blue-400 mb-4"></i>
+                            <h3 class="text-xl font-bold mb-4 text-gray-900 dark:text-white">Backend</h3>
+                            <ul class="space-y-2 text-gray-700 dark:text-gray-300">
+                                <li>Java</li>
+                                <li>Spring Boot</li>
+                                <li>Spring MVC</li>
+                                <li>Spring Security</li>
+                                <li>Hibernate/JPA</li>
+                                <li>RESTful APIs</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Frontend Skills -->
+                    <div class="skill-card bg-gray-50 dark:bg-gray-900 p-6 rounded-lg shadow-md hover:shadow-xl transition-all">
+                        <div class="text-center">
+                            <i class="fas fa-code text-4xl text-green-600 dark:text-green-400 mb-4"></i>
+                            <h3 class="text-xl font-bold mb-4 text-gray-900 dark:text-white">Frontend</h3>
+                            <ul class="space-y-2 text-gray-700 dark:text-gray-300">
+                                <li>HTML5/CSS3</li>
+                                <li>JavaScript</li>
+                                <li>React</li>
+                                <li>Vue.js</li>
+                                <li>TailwindCSS</li>
+                                <li>Bootstrap</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Database Skills -->
+                    <div class="skill-card bg-gray-50 dark:bg-gray-900 p-6 rounded-lg shadow-md hover:shadow-xl transition-all">
+                        <div class="text-center">
+                            <i class="fas fa-database text-4xl text-purple-600 dark:text-purple-400 mb-4"></i>
+                            <h3 class="text-xl font-bold mb-4 text-gray-900 dark:text-white">Database</h3>
+                            <ul class="space-y-2 text-gray-700 dark:text-gray-300">
+                                <li>MySQL</li>
+                                <li>PostgreSQL</li>
+                                <li>MongoDB</li>
+                                <li>Redis</li>
+                                <li>Oracle</li>
+                                <li>SQL Server</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Tools & Others -->
+                    <div class="skill-card bg-gray-50 dark:bg-gray-900 p-6 rounded-lg shadow-md hover:shadow-xl transition-all">
+                        <div class="text-center">
+                            <i class="fas fa-tools text-4xl text-orange-600 dark:text-orange-400 mb-4"></i>
+                            <h3 class="text-xl font-bold mb-4 text-gray-900 dark:text-white">Tools & Others</h3>
+                            <ul class="space-y-2 text-gray-700 dark:text-gray-300">
+                                <li>Git/GitHub</li>
+                                <li>Docker</li>
+                                <li>Jenkins</li>
+                                <li>Maven/Gradle</li>
+                                <li>AWS</li>
+                                <li>Linux</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Education Section -->
+    <section id="experience" class="py-20 bg-gray-50 dark:bg-gray-900">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4 text-gray-900 dark:text-white">Experience & Education</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+            <div class="max-w-4xl mx-auto">
+                <!-- Experience -->
+                <div class="mb-12">
+                    <h3 class="text-2xl font-bold mb-8 text-gray-900 dark:text-white flex items-center">
+                        <i class="fas fa-briefcase mr-3 text-blue-600 dark:text-blue-400"></i>
+                        Experience
+                    </h3>
+                    <div class="space-y-8">
+                        <!-- Experience 1 -->
+                        <div class="experience-card bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md hover:shadow-xl transition-all slide-in-left">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
+                                <h4 class="text-xl font-bold text-gray-900 dark:text-white">Senior FullStack Java Developer</h4>
+                                <span class="text-blue-600 dark:text-blue-400 font-medium">2021 - Present</span>
+                            </div>
+                            <p class="text-lg text-gray-600 dark:text-gray-400 mb-2">Tech Solutions Inc.</p>
+                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300 ml-4">
+                                <li>Developed and maintained enterprise-level applications using Spring Boot and React</li>
+                                <li>Led a team of 5 developers in implementing microservices architecture</li>
+                                <li>Improved application performance by 40% through optimization and caching strategies</li>
+                                <li>Collaborated with cross-functional teams to deliver high-quality software solutions</li>
+                            </ul>
+                        </div>
+
+                        <!-- Experience 2 -->
+                        <div class="experience-card bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md hover:shadow-xl transition-all slide-in-right">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
+                                <h4 class="text-xl font-bold text-gray-900 dark:text-white">FullStack Java Developer</h4>
+                                <span class="text-blue-600 dark:text-blue-400 font-medium">2019 - 2021</span>
+                            </div>
+                            <p class="text-lg text-gray-600 dark:text-gray-400 mb-2">Digital Innovations Ltd.</p>
+                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300 ml-4">
+                                <li>Built RESTful APIs and web services using Spring Framework</li>
+                                <li>Developed responsive frontend applications using React and Vue.js</li>
+                                <li>Implemented database solutions using MySQL and PostgreSQL</li>
+                                <li>Participated in code reviews and maintained coding standards</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-8 text-gray-900 dark:text-white flex items-center">
+                        <i class="fas fa-graduation-cap mr-3 text-blue-600 dark:text-blue-400"></i>
+                        Education
+                    </h3>
+                    <div class="space-y-8">
+                        <!-- Education 1 -->
+                        <div class="education-card bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md hover:shadow-xl transition-all slide-in-left">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
+                                <h4 class="text-xl font-bold text-gray-900 dark:text-white">Bachelor of Science in Computer Science</h4>
+                                <span class="text-blue-600 dark:text-blue-400 font-medium">2015 - 2019</span>
+                            </div>
+                            <p class="text-lg text-gray-600 dark:text-gray-400">State University</p>
+                            <p class="text-gray-700 dark:text-gray-300 mt-2">GPA: 3.8/4.0</p>
+                        </div>
+
+                        <!-- Education 2 -->
+                        <div class="education-card bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md hover:shadow-xl transition-all slide-in-right">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
+                                <h4 class="text-xl font-bold text-gray-900 dark:text-white">Oracle Certified Java Developer</h4>
+                                <span class="text-blue-600 dark:text-blue-400 font-medium">2020</span>
+                            </div>
+                            <p class="text-lg text-gray-600 dark:text-gray-400">Oracle Corporation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white dark:bg-gray-800">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4 text-gray-900 dark:text-white">Get In Touch</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto"></div>
+                <p class="text-gray-600 dark:text-gray-400 mt-4">I'm always open to discussing new projects and opportunities</p>
+            </div>
+            <div class="max-w-4xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Contact Info -->
+                    <div class="slide-in-left">
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="flex-shrink-0 w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-envelope text-blue-600 dark:text-blue-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900 dark:text-white mb-1">Email</h4>
+                                    <a href="mailto:john.doe@example.com" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">
+                                        john.doe@example.com
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="flex-shrink-0 w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-phone text-blue-600 dark:text-blue-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900 dark:text-white mb-1">Phone</h4>
+                                    <a href="tel:+1234567890" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">
+                                        +1 (234) 567-890
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="flex-shrink-0 w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-map-marker-alt text-blue-600 dark:text-blue-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900 dark:text-white mb-1">Location</h4>
+                                    <p class="text-gray-600 dark:text-gray-400">New York, USA</p>
+                                </div>
+                            </div>
+                            <div class="pt-4">
+                                <h4 class="font-bold text-gray-900 dark:text-white mb-4">Social Media</h4>
+                                <div class="flex space-x-4">
+                                    <a href="https://github.com" target="_blank" class="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center hover:bg-blue-600 dark:hover:bg-blue-600 transition-colors">
+                                        <i class="fab fa-github text-gray-700 dark:text-gray-300"></i>
+                                    </a>
+                                    <a href="https://linkedin.com" target="_blank" class="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center hover:bg-blue-600 dark:hover:bg-blue-600 transition-colors">
+                                        <i class="fab fa-linkedin text-gray-700 dark:text-gray-300"></i>
+                                    </a>
+                                    <a href="https://twitter.com" target="_blank" class="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center hover:bg-blue-600 dark:hover:bg-blue-600 transition-colors">
+                                        <i class="fab fa-twitter text-gray-700 dark:text-gray-300"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="slide-in-right">
+                        <form id="contact-form" class="space-y-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Name</label>
+                                <input type="text" id="name" name="name" required 
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email</label>
+                                <input type="email" id="email" name="email" required 
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                            </div>
+                            <div>
+                                <label for="subject" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Subject</label>
+                                <input type="text" id="subject" name="subject" required 
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Message</label>
+                                <textarea id="message" name="message" rows="5" required 
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"></textarea>
+                            </div>
+                            <button type="submit" 
+                                class="w-full px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all transform hover:scale-105 shadow-lg font-medium">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 dark:bg-black text-gray-400 py-8">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <p>&copy; 2024 John Doe. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-top" class="fixed bottom-8 right-8 w-12 h-12 bg-blue-600 text-white rounded-full shadow-lg hover:bg-blue-700 transition-all transform hover:scale-110 hidden z-50">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
+
